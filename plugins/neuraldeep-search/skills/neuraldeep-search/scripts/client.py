@@ -13,7 +13,7 @@ import tempfile
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 import uuid
 
 SERVICE = "search"
@@ -194,6 +194,9 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
 
+def no_proxy_opener():
+    return build_opener(ProxyHandler({}), NoRedirect())
+
 
 def request(method, url, key, body=None, content_type="application/json", *, timeout=REQUEST_TIMEOUT, raw=False, opener=None):
     parsed = urlsplit(url)
@@ -208,7 +211,8 @@ def request(method, url, key, body=None, content_type="application/json", *, tim
         headers["Authorization"] = "Bearer " + key
     req = Request(url, data=body, headers=headers, method=method)
     try:
-        with (opener or build_opener(NoRedirect())).open(req, timeout=timeout) as response:
+        selected_opener = opener or (no_proxy_opener() if os.environ.get("NEURALDEEP_NO_PROXY") == "1" else build_opener(NoRedirect()))
+        with selected_opener.open(req, timeout=timeout) as response:
             data = response.read()
             media_type = response.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
         return (data, media_type) if raw else json.loads(data)
@@ -1013,7 +1017,10 @@ def main():
     parser.add_argument("--job-id", help="Attach an existing provider job for read-only resume")
     parser.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help="Polling deadline in seconds")
     parser.add_argument("--wallet-limit", type=float, help="Roubles the user approved for paying this run from the wallet")
+    parser.add_argument("--no-proxy", action="store_true", help="Ignore HTTP(S) and SOCKS proxy environment variables")
     args = parser.parse_args()
+    if args.no_proxy:
+        os.environ["NEURALDEEP_NO_PROXY"] = "1"
     if args.wallet_limit is not None and (not math.isfinite(args.wallet_limit) or args.wallet_limit <= 0):
         parser.error("--wallet-limit must be a finite positive number of roubles")
     if not math.isfinite(args.timeout) or args.timeout <= 0:

@@ -25,14 +25,16 @@ jobs:
         run: |
           export TMPDIR="$(mktemp -d)"
           trap 'rm -rf "$TMPDIR"' EXIT
-          env -i PATH="$PATH" TMPDIR="$TMPDIR" CODDY_HOME=/nonexistent bash --noprofile --norc <<'SH'
+          env -i PATH="$PATH" TMPDIR="$TMPDIR" CODDY_HOME=/nonexistent \
+            HTTP_PROXY= HTTPS_PROXY= ALL_PROXY= http_proxy= https_proxy= all_proxy= NO_PROXY= no_proxy= \
+            bash --noprofile --norc <<'SH'
           set -euo pipefail
           python3 -B scripts/catalog.py
           python3 -B -m unittest discover -s tests
           LC_ALL=C PYTHONUTF8=0 python3 -B -m unittest discover -s tests
           python3 -X warn_default_encoding -B -m unittest discover -s tests
           for skill in plugins/*/skills/*; do
-            python3 -B "$skill/scripts/client.py" --help
+            python3 -B "$skill/scripts/client.py" --help --no-proxy
           done
           git diff --check
           SH

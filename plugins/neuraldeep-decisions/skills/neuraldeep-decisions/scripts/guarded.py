@@ -13,7 +13,7 @@ import tempfile
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 import uuid
 
 SERVICE = "diarize"
@@ -195,6 +195,10 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def no_proxy_opener():
+    return build_opener(ProxyHandler({}), NoRedirect())
+
+
 def request(method, url, key, body=None, content_type="application/json", *, timeout=REQUEST_TIMEOUT, raw=False, opener=None):
     parsed = urlsplit(url)
     if (parsed.scheme != "https" or parsed.netloc not in
@@ -208,7 +212,8 @@ def request(method, url, key, body=None, content_type="application/json", *, tim
         headers["Authorization"] = "Bearer " + key
     req = Request(url, data=body, headers=headers, method=method)
     try:
-        with (opener or build_opener(NoRedirect())).open(req, timeout=timeout) as response:
+        selected_opener = opener or (no_proxy_opener() if os.environ.get("NEURALDEEP_NO_PROXY") == "1" else build_opener(NoRedirect()))
+        with selected_opener.open(req, timeout=timeout) as response:
             data = response.read()
             media_type = response.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
         return (data, media_type) if raw else json.loads(data)

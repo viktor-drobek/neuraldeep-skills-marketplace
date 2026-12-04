@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "neuraldeep-speechcore",
-  "version": "2.0.0",
-  "description": "Wallet-approved recording uploads and resumable transcripts. Subscription uploads remain blocked.",
+  "version": "2.1.0",
+  "description": "Subscription-checked or wallet-approved recording uploads and resumable transcripts.",
   "author": {
     "name": "Viktor Drobek",
     "email": "viktor@drobek.online"

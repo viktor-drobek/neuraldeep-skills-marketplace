@@ -127,7 +127,7 @@
     {
       "name": "neuraldeep-speechcore",
       "source": "./plugins/neuraldeep-speechcore",
-      "description": "Wallet-approved recording uploads and resumable transcripts. Subscription uploads remain blocked.",
+      "description": "Subscription-checked or wallet-approved recording uploads and resumable transcripts.",
       "category": "Productivity",
       "policy": {
         "installation": "AVAILABLE",

@@ -478,9 +478,12 @@ def main():
     parser.add_argument('--state', default='job-state.json', help='Private durable state outside the checkout')
     parser.add_argument('--output', default='result.bin', help='New artifact path outside the checkout')
     parser.add_argument('--wallet-limit', type=float, help='Roubles explicitly approved by the user')
+    parser.add_argument('--no-proxy', action='store_true', help='Ignore HTTP(S) and SOCKS proxy environment variables')
     parser.add_argument('--timeout', type=float, default=DEFAULT_TIMEOUT, help='Deadline in seconds')
     parser.add_argument('--index', type=int, help='Music track index, 0 or 1')
     args = parser.parse_args()
+    if args.no_proxy:
+        os.environ['NEURALDEEP_NO_PROXY'] = '1'
     if args.operation not in OPERATIONS[args.service]:
         parser.error('Operation is not supported by the selected service')
     if args.wallet_limit is not None and (not math.isfinite(args.wallet_limit) or args.wallet_limit <= 0):

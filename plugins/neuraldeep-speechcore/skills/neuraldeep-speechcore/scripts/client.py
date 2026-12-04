@@ -13,7 +13,7 @@ import tempfile
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 import uuid
 
 SERVICE = "speechcore"
@@ -26,7 +26,7 @@ HUB = "https://api.neuraldeep.ru/v1"
 SPEECH = "https://speechcore.neuraldeep.ru/api"
 PRICES = "https://neuraldeep.ru/api/public/wallet-prices"
 QUOTAS = {"search": "/search/quota", "ocr": "/ocr/balance", "images": "/images/quota",
-          "diarize": "/audio/diarize/quota"}
+          "diarize": "/audio/diarize/quota", "speechcore": "/usage"}
 OPERATIONS = {"search": ("web", "tg", "crawl"), "ocr": ("extract",),
               "images": ("generate", "upscale", "background/remove", "enhance", "avatar"),
               "speechcore": ("upload",), "whisper": ("transcribe",), "diarize": ("diarize",)}
@@ -195,6 +195,10 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def no_proxy_opener():
+    return build_opener(ProxyHandler({}), NoRedirect())
+
+
 def request(method, url, key, body=None, content_type="application/json", *, timeout=REQUEST_TIMEOUT, raw=False, opener=None):
     parsed = urlsplit(url)
     if (parsed.scheme != "https" or parsed.netloc not in
@@ -208,7 +212,8 @@ def request(method, url, key, body=None, content_type="application/json", *, tim
         headers["Authorization"] = "Bearer " + key
     req = Request(url, data=body, headers=headers, method=method)
     try:
-        with (opener or build_opener(NoRedirect())).open(req, timeout=timeout) as response:
+        selected_opener = opener or (no_proxy_opener() if os.environ.get("NEURALDEEP_NO_PROXY") == "1" else build_opener(NoRedirect()))
+        with selected_opener.open(req, timeout=timeout) as response:
             data = response.read()
             media_type = response.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
         return (data, media_type) if raw else json.loads(data)
@@ -255,12 +260,18 @@ def guard(service, operation, limits, prices, quota, units, model=None):
             raise Blocked("Positive integer quota cost required")
         if service == "diarize" and units > MAX_DIARIZE_MINUTES:
             raise Blocked("Audio longer than 4 hours is not accepted")
-        if service == "speechcore":
-            raise Blocked("SpeechCore remaining-quota endpoint unverified; subscription uploads disabled, "
-                          "a wallet key can pay with the user's approval")
         if service == "whisper":
             raise Blocked(f"{model} remaining-quota endpoint unverified; subscription transcription disabled, "
                           "a wallet key can pay with the user's approval")
+        if service == "speechcore":
+            if any(type(quota.get(field)) is not int or quota[field] < 0
+                   for field in ("used_today", "daily_limit", "remaining")):
+                raise Blocked("Insufficient or invalid SpeechCore usage schema")
+            if quota["remaining"] != quota["daily_limit"] - quota["used_today"]:
+                raise Blocked("Insufficient or invalid SpeechCore usage schema")
+            if quota["remaining"] < units:
+                raise Blocked("Insufficient SpeechCore transcription quota")
+            return
         if quota["tier"] != "starter":
             raise Blocked("Service quota tier differs from Starter")
         if service == "search":
@@ -351,17 +362,28 @@ def wallet_warning(observed):
 
 def preflight(service, operation, key, units, model=None):
     limits = request("GET", HUB + "/limits", key)
-    prices = request("GET", PRICES, key)
     mode = limits.get("key", {}).get("billing_mode") if isinstance(limits, dict) and isinstance(limits.get("key"), dict) else None
+    if service == "speechcore" and mode == "subscription":
+        quota = request("GET", SPEECH + "/usage", key)
+        guard(service, operation, limits, {"prices": [{"model": "speechcore", "premium": False}]}, quota, 1, model=model)
+        return {"observed_at": now(), "billing": "subscription", "endpoint": SPEECH + "/usage",
+                "units_required": 1, "buckets": {k: quota[k] for k in ("used_today", "daily_limit", "remaining")},
+                "usage": {k: quota[k] for k in ("used_today", "daily_limit", "remaining")}}
+    prices = request("GET", PRICES, key)
     if mode == "wallet":
         return wallet_quote(service, operation, limits, prices, units, model=model)
-    quota = request("GET", HUB + QUOTAS[service], key) if service in QUOTAS else {}
-    guard(service, operation, limits, prices, quota, units, model=model)
+    quota_units = 1 if service == "speechcore" else units
+    quota_url = SPEECH + QUOTAS[service] if service == "speechcore" else HUB + QUOTAS[service]
+    quota = request("GET", quota_url, key) if service in QUOTAS else {}
+    guard(service, operation, limits, prices, quota, quota_units, model=model)
     # Persist only relevant quota fields, never the account-wide limits response.
     fields = {"search": ("search", "crawl"), "ocr": ("daily_pages", "monthly_pages"), "images": ("img",),
-              "diarize": ("unit", "day", "month")}
-    return {"observed_at": now(), "billing": "subscription", "endpoint": HUB + QUOTAS[service],
-            "units_required": units, "buckets": {k: quota[k] for k in fields[service]}}
+              "diarize": ("unit", "day", "month"), "speechcore": ("used_today", "daily_limit", "remaining")}
+    observed = {"observed_at": now(), "billing": "subscription", "endpoint": quota_url,
+                "units_required": quota_units, "buckets": {k: quota[k] for k in fields[service]}}
+    if service == "speechcore":
+        observed["usage"] = {k: quota[k] for k in fields[service]}
+    return observed
 
 
 def choose_key(variable, keys, operation, units, model=None, wallet_limit=None):
@@ -1013,7 +1035,10 @@ def main():
     parser.add_argument("--job-id", help="Attach an existing provider job for read-only resume")
     parser.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help="Polling deadline in seconds")
     parser.add_argument("--wallet-limit", type=float, help="Roubles the user approved for paying this run from the wallet")
+    parser.add_argument("--no-proxy", action="store_true", help="Ignore HTTP(S) and SOCKS proxy environment variables")
     args = parser.parse_args()
+    if args.no_proxy:
+        os.environ["NEURALDEEP_NO_PROXY"] = "1"
     if args.wallet_limit is not None and (not math.isfinite(args.wallet_limit) or args.wallet_limit <= 0):
         parser.error("--wallet-limit must be a finite positive number of roubles")
     if not math.isfinite(args.timeout) or args.timeout <= 0:
