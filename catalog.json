@@ -200,17 +200,17 @@
     },
     {
       "name": "neuraldeep-speechcore",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Subscription-checked or wallet-approved recording uploads and resumable transcripts.",
       "source": "https://github.com/viktor-drobek/neuraldeep-speechcore.git",
-      "commit": "93bf8cfd780a6e97d98df5d0b36590aa246a319d",
+      "commit": "909ec078adba0f4ae47605375ca41d5a0f83a9dd",
       "files": {
         "LICENSE": "c5b1ccf4f087de762b65d94d3528430e4a5356ef682b0505b46599b666877c01",
-        "README.md": "71039051e46a59fe78b3111b37689a6f70bc584240b2d2c01ac297326be0ef0e",
-        "SKILL.md": "2a382fa4ed466de1d4efdc9d539a9d815549a0f208bb2c4f5cf4ece2827a1753",
-        "STARTER_RELAY.md": "7f98a28c341e6b0ef01594a5c66ce28bca57fbf9f335fc8a155111a1e8fe8efd",
-        "TESTING.md": "02b6dde51e563e1a1a04ff6669067a1a6f980ec7c90cc33a9c31797e9e3338ed",
-        "scripts/client.py": "2bc43282cacf82d9a772ff9a65046819004c4b0bb06a2a8a5886804115e87ea6"
+        "README.md": "fa95401e7371786a0c1d9095c1f3181f2dd105812cf5fe112481eed102faa239",
+        "SKILL.md": "a597127436696cf308e58bed4cc6590bf337ced3fd9ab7a5a767be642020ff5c",
+        "STARTER_RELAY.md": "cb9e45e864e96d4f0f0d6f2a01c40f983dfeea38db7e70682c18d9bcd56105b5",
+        "TESTING.md": "e3ed0352c19b2a8c1abc13191c9e898797feadc1117d6f18a40f8b9bdcf79f59",
+        "scripts/client.sh": "6b39c5d4fa1c38f7189fcea29b77c1fd0b056080fc0bd0fbdeb1edfddea58ea8"
       }
     },
     {
