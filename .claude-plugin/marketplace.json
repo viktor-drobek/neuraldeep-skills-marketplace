@@ -108,7 +108,7 @@
     {
       "name": "neuraldeep-speechcore",
       "source": "./plugins/neuraldeep-speechcore",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "description": "Subscription-checked or wallet-approved recording uploads and resumable transcripts.",
       "category": "productivity",
       "license": "MIT"
