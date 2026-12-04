@@ -4,7 +4,7 @@ Subscription-checked or wallet-approved recording uploads and resumable transcri
 
 The skill and its guarded helper are in [skills/neuraldeep-speechcore/](skills/neuraldeep-speechcore/README.md).
 
-Source commit [93bf8cfd780a6e97d98df5d0b36590aa246a319d](https://github.com/viktor-drobek/neuraldeep-speechcore/commit/93bf8cfd780a6e97d98df5d0b36590aa246a319d).
+Source commit [909ec078adba0f4ae47605375ca41d5a0f83a9dd](https://github.com/viktor-drobek/neuraldeep-speechcore/commit/909ec078adba0f4ae47605375ca41d5a0f83a9dd).
 Runtime files are copied unchanged from that public source. See the root catalog.json for SHA-256 hashes.
 Installing this package does not authorize paid API calls or override blocked operations.
 

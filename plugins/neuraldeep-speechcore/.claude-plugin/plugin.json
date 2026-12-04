@@ -1,6 +1,6 @@
 {
   "name": "neuraldeep-speechcore",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Subscription-checked or wallet-approved recording uploads and resumable transcripts.",
   "author": {
     "name": "Viktor Drobek",
