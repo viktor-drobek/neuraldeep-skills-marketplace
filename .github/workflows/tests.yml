@@ -34,7 +34,12 @@ jobs:
           LC_ALL=C PYTHONUTF8=0 python3 -B -m unittest discover -s tests
           python3 -X warn_default_encoding -B -m unittest discover -s tests
           for skill in plugins/*/skills/*; do
-            python3 -B "$skill/scripts/client.py" --help --no-proxy
+            if [ -f "$skill/scripts/client.sh" ]; then
+              bash -n "$skill/scripts/client.sh"
+              "$skill/scripts/client.sh" --help
+            else
+              python3 -B "$skill/scripts/client.py" --help --no-proxy
+            fi
           done
           git diff --check
           SH
