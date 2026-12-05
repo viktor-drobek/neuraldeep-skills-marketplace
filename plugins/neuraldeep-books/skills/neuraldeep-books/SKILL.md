@@ -9,6 +9,10 @@ metadata:
 
 # Book catalogue, chapters and full-text search
 
+## Shell runtime
+
+Use `scripts/client.sh`; it requires only POSIX `sh`, `curl` and `jq`, and never reads `.env`. Books read-only GET operations are implemented. Billed inference and Drift remote execution remain fail-closed until their shell billing/preflight contract is verified. Runtime state and artifacts must be kept outside the checkout.
+
 ## Scope
 
 Operations are `list`, `toc`, `chapter` and `search`. The default slug is `agenty-vajbkoding`. List needs no payload. Toc accepts `slug`. Chapter requires `chapter`, for example `ch12` or `appА`. Search requires `q` and supports a limit from one to twenty.
@@ -36,20 +40,20 @@ Read-only preflight does not create state or an artifact.
 
 ```bash
 RUNTIME=/path/to/private/runtime
-python3 -B scripts/client.py check search --payload "$RUNTIME/payload.json"
+scripts/client.sh check search --payload "$RUNTIME/payload.json"
 ```
 
 Catalogue retrieval needs no payload and uses no inference.
 
 ```bash
-python3 -B scripts/client.py run list --state "$RUNTIME/catalogue-state.json" --output "$RUNTIME/catalogue.json"
+scripts/client.sh run list --state "$RUNTIME/catalogue-state.json" --output "$RUNTIME/catalogue.json"
 ```
 
 `--wallet-limit` is a common CLI flag, not a requirement for book GET requests.
 
 ## Safety and runtime files
 
-Use only `scripts/client.py`. A `blocked` result is final. Never bypass it with direct HTTP, an SDK, edited state or undocumented quota probes. A wallet limit cannot enable an operation whose billing model is unverified.
+Use only `scripts/client.sh`. A `blocked` result is final. Never bypass it with direct HTTP, an SDK, edited state or undocumented quota probes. A wallet limit cannot enable an operation whose billing model is unverified.
 
 The helper resolves `NEURALDEEP_BOOKS_API_KEY` first, then the shared `NEURALDEEP_API_KEY`. Each variable is read from the environment and then from `${CODDY_HOME:-~/.coddy}/.env`. Drift is the sole exception and has no shared fallback. Comma-separated keys are checked in order. Only the variable name and index, never a key value, enter state.
 

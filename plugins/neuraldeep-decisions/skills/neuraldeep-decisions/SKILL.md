@@ -9,6 +9,10 @@ metadata:
 
 # Structured text decisions with option accounting
 
+## Shell runtime
+
+Use `scripts/client.sh`; it requires only POSIX `sh`, `curl` and `jq`, and never reads `.env`. Books read-only GET operations are implemented. Billed inference and Drift remote execution remain fail-closed until their shell billing/preflight contract is verified. Runtime state and artifacts must be kept outside the checkout.
+
 ## Scope
 
 Models are `frida-decisions` by default and optional `clef-flash`. Provide `state` as text or JSON and one to 32 named questions. Supported question types are `choice`, `score` and `noul`. Choice uses a named criteria object. Score uses an ordered criteria list. A `noul` question has two options, with optional descriptions under `true` and `false`.
@@ -45,18 +49,18 @@ Read-only preflight does not create state or an artifact.
 
 ```bash
 RUNTIME=/path/to/private/runtime
-python3 -B scripts/client.py check decide --payload "$RUNTIME/payload.json"
+scripts/client.sh check decide --payload "$RUNTIME/payload.json"
 ```
 
 If the result is `wallet_approval_required`, show its estimate and wallet balance to the user. Stop and wait for explicit approval. Only then set APPROVED_RUB to the amount the user approved and submit once with new paths.
 
 ```bash
-python3 -B scripts/client.py run decide --payload "$RUNTIME/payload.json" --state "$RUNTIME/job-state.json" --output "$RUNTIME/result.json" --wallet-limit "$APPROVED_RUB"
+scripts/client.sh run decide --payload "$RUNTIME/payload.json" --state "$RUNTIME/job-state.json" --output "$RUNTIME/result.json" --wallet-limit "$APPROVED_RUB"
 ```
 
 ## Safety and runtime files
 
-Use only `scripts/client.py`. A `blocked` result is final. Never bypass it with direct HTTP, an SDK, edited state or undocumented quota probes. A wallet limit cannot enable an operation whose billing model is unverified.
+Use only `scripts/client.sh`. A `blocked` result is final. Never bypass it with direct HTTP, an SDK, edited state or undocumented quota probes. A wallet limit cannot enable an operation whose billing model is unverified.
 
 The helper resolves `NEURALDEEP_DECISIONS_API_KEY` first, then the shared `NEURALDEEP_API_KEY`. Each variable is read from the environment and then from `${CODDY_HOME:-~/.coddy}/.env`. Drift is the sole exception and has no shared fallback. Comma-separated keys are checked in order. Only the variable name and index, never a key value, enter state.
 

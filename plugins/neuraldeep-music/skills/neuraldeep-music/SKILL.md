@@ -9,6 +9,10 @@ metadata:
 
 # Asynchronous text-to-music with resume
 
+## Shell runtime
+
+Use `scripts/client.sh`; it requires only POSIX `sh`, `curl` and `jq`, and never reads `.env`. Books read-only GET operations are implemented. Billed inference and Drift remote execution remain fail-closed until their shell billing/preflight contract is verified. Runtime state and artifacts must be kept outside the checkout.
+
 ## Scope
 
 The helper supports JSON text-to-music only. Supply `prompt` or `lyrics`. Use `[instrumental]` for a track without vocals. Optional fields are `vocal_language`, `thinking`, `seed`, `audio_duration`, `batch_size` and `audio_format`. Unknown fields are refused instead of silently discarded.
@@ -39,24 +43,24 @@ Read-only preflight does not create state or an artifact.
 
 ```bash
 RUNTIME=/path/to/private/runtime
-python3 -B scripts/client.py check generate --payload "$RUNTIME/payload.json"
+scripts/client.sh check generate --payload "$RUNTIME/payload.json"
 ```
 
 If the result is `wallet_approval_required`, show its estimate and wallet balance to the user. Stop and wait for explicit approval. Only then set APPROVED_RUB to the amount the user approved and submit once with new paths.
 
 ```bash
-python3 -B scripts/client.py run generate --payload "$RUNTIME/payload.json" --state "$RUNTIME/job-state.json" --output "$RUNTIME/result.wav" --wallet-limit "$APPROVED_RUB"
+scripts/client.sh run generate --payload "$RUNTIME/payload.json" --state "$RUNTIME/job-state.json" --output "$RUNTIME/result.wav" --wallet-limit "$APPROVED_RUB"
 ```
 
 Resume a timed-out or completed job through GET only. Choose a new output path, including when retrieving track one from a two-track batch.
 
 ```bash
-python3 -B scripts/client.py resume generate --state "$RUNTIME/job-state.json" --output "$RUNTIME/another-track.wav" --index 0 --timeout 120
+scripts/client.sh resume generate --state "$RUNTIME/job-state.json" --output "$RUNTIME/another-track.wav" --index 0 --timeout 120
 ```
 
 ## Safety and runtime files
 
-Use only `scripts/client.py`. A `blocked` result is final. Never bypass it with direct HTTP, an SDK, edited state or undocumented quota probes. A wallet limit cannot enable an operation whose billing model is unverified.
+Use only `scripts/client.sh`. A `blocked` result is final. Never bypass it with direct HTTP, an SDK, edited state or undocumented quota probes. A wallet limit cannot enable an operation whose billing model is unverified.
 
 The helper resolves `NEURALDEEP_MUSIC_API_KEY` first, then the shared `NEURALDEEP_API_KEY`. Each variable is read from the environment and then from `${CODDY_HOME:-~/.coddy}/.env`. Drift is the sole exception and has no shared fallback. Comma-separated keys are checked in order. Only the variable name and index, never a key value, enter state.
 

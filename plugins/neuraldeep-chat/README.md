@@ -4,7 +4,7 @@ Chat, single-image vision and structured-output validation. Inference remains bl
 
 The skill and its guarded helper are in [skills/neuraldeep-chat/](skills/neuraldeep-chat/README.md).
 
-Source commit [427f77bb1ace43dbede92451ba09521dd0afa711](https://github.com/viktor-drobek/neuraldeep-chat/commit/427f77bb1ace43dbede92451ba09521dd0afa711).
+Source commit [fc67659029773cffed7a7a3cbed9f4fcef239641](https://github.com/viktor-drobek/neuraldeep-chat/commit/fc67659029773cffed7a7a3cbed9f4fcef239641).
 Runtime files are copied unchanged from that public source. See the root catalog.json for SHA-256 hashes.
 Installing this package does not authorize paid API calls or override blocked operations.
 

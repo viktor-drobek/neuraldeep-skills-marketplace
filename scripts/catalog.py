@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OWNER = {"name": "Viktor Drobek", "email": "viktor@drobek.online"}
 SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 REQUIRED = {"SKILL.md", "README.md", "STARTER_RELAY.md", "TESTING.md", "LICENSE"}
-RUNTIME_FILES = {"neuraldeep-speechcore": "scripts/client.sh"}
+RUNTIME_FILE = "scripts/client.sh"
 DIRECTORIES = {"scripts", "references", "examples", "assets", "templates", "resources"}
 NAME = re.compile(r"neuraldeep-[a-z0-9]+(?:-[a-z0-9]+)*")
 VERSION = re.compile(r"\d+\.\d+\.\d+")
@@ -72,7 +72,7 @@ def validate_bundle(root):
         if not isinstance(plugin.get("description"), str) or not plugin["description"].strip():
             raise ValueError("missing plugin description")
         files = plugin.get("files")
-        required = REQUIRED | {RUNTIME_FILES.get(name, "scripts/client.py")}
+        required = REQUIRED | {RUNTIME_FILE}
         if not isinstance(files, dict) or not required.issubset(files):
             raise ValueError("missing required runtime contracts")
         skill = root / "plugins" / name / "skills" / name

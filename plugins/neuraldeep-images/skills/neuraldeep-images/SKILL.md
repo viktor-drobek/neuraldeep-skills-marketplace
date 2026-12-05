@@ -34,13 +34,13 @@ Use this skill whenever the user needs:
 
 ## Requirements
 
-Python 3.10+ is sufficient; the helper uses only the standard library.
-Run commands from this skill's directory. No `curl`, `jq`, or `httpx` is required.
+POSIX shell, curl and jq are required; no Python runtime is used.
+Run commands from this skill's directory. The helper requires `curl` and `jq`; it does not use Python or `httpx`.
 
 The helper reads the key from `NEURALDEEP_IMAGES_API_KEY`, this skill's own variable, then
-from the shared `NEURALDEEP_API_KEY`. Each is taken from the environment first,
-then from `${CODDY_HOME:-~/.coddy}/.env`, the file Coddy loads at startup, so
-a key added there works without a restart. A variable may hold several keys
+from the shared `NEURALDEEP_API_KEY`. The shell helper reads only exported environment variables; it never reads
+`${CODDY_HOME:-~/.coddy}/.env` itself. Export the skill-specific variable or
+the shared variable before invoking it. A variable may hold several keys
 separated by commas: before a billed request the helper uses the first key
 whose free subscription and quota checks pass, and records its number (never
 the key) in the state, so `resume` uses the same key. The Coddy provider file
@@ -66,7 +66,7 @@ https://api.neuraldeep.ru/v1/images
 ### Submit, poll, and save
 ```bash
 printf '%s\n' '{"prompt":"an astronaut cat in neon","options":{"aspect_ratio":"1:1"}}' > request.json
-python3 scripts/client.py run generate --payload request.json --state image-state.json --output out.png
+scripts/client.sh run generate --payload request.json --state image-state.json --output out.png
 ```
 
 **Params:**
@@ -85,7 +85,7 @@ python3 scripts/client.py run generate --payload request.json --state image-stat
 ### Poll status
 ```bash
 # Resume the same provider job only after a timeout or transient polling error.
-python3 scripts/client.py resume --state image-state.json --output out.png --timeout 300
+scripts/client.sh resume --state image-state.json --output out.png --timeout 300
 ```
 
 **Response:**
@@ -107,7 +107,7 @@ Returns the PNG image as raw binary.
 ## 2. Upscale ×4
 
 ```bash
-python3 scripts/client.py run upscale --file photo.jpg --state upscale-state.json --output photo-upscaled.png
+scripts/client.sh run upscale --file photo.jpg --state upscale-state.json --output photo-upscaled.png
 ```
 
 Submit as **multipart/form-data** with `image=@<filename>`.
@@ -117,7 +117,7 @@ Submit as **multipart/form-data** with `image=@<filename>`.
 ## 3. Background Removal
 
 ```bash
-python3 scripts/client.py run background/remove --file portrait.png --state background-state.json --output transparent.png
+scripts/client.sh run background/remove --file portrait.png --state background-state.json --output transparent.png
 ```
 
 ---
@@ -125,7 +125,7 @@ python3 scripts/client.py run background/remove --file portrait.png --state back
 ## 4. Image Enhancement
 
 ```bash
-python3 scripts/client.py run enhance --file photo.jpg --state enhance-state.json --output enhanced.png
+scripts/client.sh run enhance --file photo.jpg --state enhance-state.json --output enhanced.png
 ```
 
 All processing examples use the documented multipart `image` field. Each POST returns a task ID, not image bytes; the helper polls and then downloads the binary result.
@@ -135,7 +135,7 @@ All processing examples use the documented multipart `image` field. Each POST re
 ## 5. Avatar Generation
 
 ```bash
-python3 scripts/client.py run avatar --file selfie.jpg --state avatar-state.json --output avatar.png
+scripts/client.sh run avatar --file selfie.jpg --state avatar-state.json --output avatar.png
 ```
 
 ---
@@ -143,7 +143,7 @@ python3 scripts/client.py run avatar --file selfie.jpg --state avatar-state.json
 ## 6. Quota Check
 
 ```bash
-python3 scripts/client.py check generate
+scripts/client.sh check generate
 ```
 
 Verified quota structure: top-level `tier`, with `img.day.remaining` and
@@ -153,15 +153,9 @@ Verified quota structure: top-level `tier`, with `img.day.remaining` and
 
 ## Complete Python Example: Generate + Poll + Save
 
-```python
-import json
-from pathlib import Path
-import subprocess
-Path("request.json").write_text(json.dumps({"prompt": "an astronaut cat in neon",
-                                         "options": {"aspect_ratio": "1:1"}}))
-subprocess.run(["python3", "scripts/client.py", "run", "generate", "--payload", "request.json",
-                "--state", "python-image-state.json", "--output", "out.png"], check=True)
-# out.png exists as a new artifact only after successful polling and download.
+```bash
+# From a shell, invoke the guarded helper directly.
+scripts/client.sh run OPERATION --payload request.json --state job-state.json --output result.json
 ```
 
 ---
@@ -202,7 +196,7 @@ The estimate uses the public price list and the same units as the quota; the
 provider may round or count differently, so it is an estimate, not an invoice.
 
 ```bash
-python3 scripts/client.py check generate
+scripts/client.sh check generate
 ```
 
 ## Error handling

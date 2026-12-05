@@ -32,13 +32,13 @@ Use this skill whenever the user needs:
 
 ## Requirements
 
-Python 3.10+ is sufficient; the helper uses only the standard library.
-Run commands from this skill's directory. No `curl`, `jq`, or `httpx` is required.
+POSIX shell, curl and jq are required; no Python runtime is used.
+Run commands from this skill's directory. The helper requires `curl` and `jq`; it does not use Python or `httpx`.
 
 The helper reads the key from `NEURALDEEP_OCR_API_KEY`, this skill's own variable, then
-from the shared `NEURALDEEP_API_KEY`. Each is taken from the environment first,
-then from `${CODDY_HOME:-~/.coddy}/.env`, the file Coddy loads at startup, so
-a key added there works without a restart. A variable may hold several keys
+from the shared `NEURALDEEP_API_KEY`. The shell helper reads only exported environment variables; it never reads
+`${CODDY_HOME:-~/.coddy}/.env` itself. Export the skill-specific variable or
+the shared variable before invoking it. A variable may hold several keys
 separated by commas: before a billed request the helper uses the first key
 whose free subscription and quota checks pass, and records its number (never
 the key) in the state, so `resume` uses the same key. The Coddy provider file
@@ -66,13 +66,13 @@ Upload a file and get a `job_id`. Processing is **asynchronous**.
 ### Guarded helper example (fast, default)
 ```bash
 # This example assumes invoice.pdf has exactly one page. Verify locally first.
-python3 scripts/client.py run extract --file invoice.pdf --pages 1 --state fast-state.json --output fast-result.json
+scripts/client.sh run extract --file invoice.pdf --pages 1 --state fast-state.json --output fast-result.json
 ```
 
 ### Guarded helper example (pro profile — higher quality)
 ```bash
 # pro charges two quota pages per input page.
-python3 scripts/client.py run extract --file invoice.pdf --pages 1 --profile pro --state pro-state.json --output pro-result.json
+scripts/client.sh run extract --file invoice.pdf --pages 1 --profile pro --state pro-state.json --output pro-result.json
 ```
 
 ### Guarded helper example (page range)
@@ -99,7 +99,7 @@ and pass that file with `--pages`. Never guess a PDF's page count.
 
 ```bash
 # Only after a prior run timed out or had a transient polling error:
-python3 scripts/client.py resume --state fast-state.json --output fast-result.json --timeout 300
+scripts/client.sh resume --state fast-state.json --output fast-result.json --timeout 300
 ```
 
 **Response:**
@@ -143,7 +143,7 @@ must use the same bounded polling and error handling before fetching it.
 ## 4. Check Remaining OCR Balance
 
 ```bash
-python3 scripts/client.py check extract --pages 1 --profile pro
+scripts/client.sh check extract --pages 1 --profile pro
 ```
 
 **Verified quota structure:** `GET /v1/ocr/balance` returns `tier`,
@@ -156,16 +156,9 @@ substitute for the daily and monthly subscription buckets.
 
 ## Complete Python Example
 
-```python
-import json
-from pathlib import Path
-import subprocess
-# Verify that this input has one page before running.
-subprocess.run(["python3", "scripts/client.py", "run", "extract", "--file", "invoice.pdf",
-                "--pages", "1", "--profile", "pro", "--state", "python-ocr-state.json",
-                "--output", "ocr-result.json", "--timeout", "300"], check=True)
-data = json.loads(Path("ocr-result.json").read_text())
-print(data["content"])
+```bash
+# From a shell, invoke the guarded helper directly.
+scripts/client.sh run OPERATION --payload request.json --state job-state.json --output result.json
 ```
 
 ---
@@ -213,7 +206,7 @@ The estimate uses the public price list and the same units as the quota; the
 provider may round or count differently, so it is an estimate, not an invoice.
 
 ```bash
-python3 scripts/client.py check extract --pages 1
+scripts/client.sh check extract --pages 1
 ```
 
 ## Error handling
