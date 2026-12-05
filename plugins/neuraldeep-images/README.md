@@ -4,7 +4,7 @@ Guarded image generation, upscale, background removal, enhancement and avatars.
 
 The skill and its guarded helper are in [skills/neuraldeep-images/](skills/neuraldeep-images/README.md).
 
-Source commit [0077d67c94bb532c15eea3f980d94a7345d89bab](https://github.com/viktor-drobek/neuraldeep-images/commit/0077d67c94bb532c15eea3f980d94a7345d89bab).
+Source commit [dcb2e30d0b42a67ea8e78f3a5029bff66a5327c0](https://github.com/viktor-drobek/neuraldeep-images/commit/dcb2e30d0b42a67ea8e78f3a5029bff66a5327c0).
 Runtime files are copied unchanged from that public source. See the root catalog.json for SHA-256 hashes.
 Installing this package does not authorize paid API calls or override blocked operations.
 

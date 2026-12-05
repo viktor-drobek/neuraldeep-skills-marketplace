@@ -157,7 +157,7 @@ conclusions or a claim that an unfinished job succeeded.
 ## Verification
 
 ```bash
-tests/test_client.sh
+python3 -B -m unittest discover -s tests
 scripts/client.sh --help
 ```
 

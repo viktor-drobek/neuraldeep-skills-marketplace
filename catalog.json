@@ -104,16 +104,16 @@
     },
     {
       "name": "neuraldeep-images",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Guarded image generation, upscale, background removal, enhancement and avatars.",
       "source": "https://github.com/viktor-drobek/neuraldeep-images.git",
-      "commit": "0077d67c94bb532c15eea3f980d94a7345d89bab",
+      "commit": "dcb2e30d0b42a67ea8e78f3a5029bff66a5327c0",
       "files": {
         "LICENSE": "c5b1ccf4f087de762b65d94d3528430e4a5356ef682b0505b46599b666877c01",
-        "README.md": "64f1b9cf6391e12ff2a72144c26a9669571627c37b15374af84d6e90b922d057",
-        "SKILL.md": "c44a44fb6f9ab400bfd8be7e76ec0c4a5c44eeb40ccb9c37290179c69df3000a",
-        "STARTER_RELAY.md": "13badcff8b0f014379a728ce0a48c69706a0f1563849ce5e1828f4decbf51b17",
-        "TESTING.md": "3d883c68218cf54bd12ce1f834ba28f32df776cb987f2ddd361a0fac289739ce",
+        "README.md": "c77333a81350f37c40ebaf7e60bf04e9835c06818a821e8d7b60e57f1959f4b3",
+        "SKILL.md": "24f45cbf5af3e5b09ae420de7a2e3847a19bf13189ed1e4c96bf38f35a9826d2",
+        "STARTER_RELAY.md": "027b59eabc70a02403ea5bdc5e9c63cda811439e70dac22173cf502d39576502",
+        "TESTING.md": "3ef214c161492257185bbd9c18497d75eae33ef3ce401127d7237aaa02894e52",
         "scripts/client.sh": "ca4672d583bf997db4750a41f00aa03d732d4785d7c9a0fd7923e75280ccb269"
       }
     },
