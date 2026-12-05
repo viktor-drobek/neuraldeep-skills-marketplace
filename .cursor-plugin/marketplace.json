@@ -60,7 +60,7 @@
     {
       "name": "neuraldeep-images",
       "source": "./plugins/neuraldeep-images",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Guarded image generation, upscale, background removal, enhancement and avatars.",
       "category": "productivity",
       "license": "MIT"
