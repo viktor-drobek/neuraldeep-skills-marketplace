@@ -23,7 +23,7 @@ def fixture(root):
     skill.mkdir(parents=True)
     files = {
         "SKILL.md": "---\nname: neuraldeep-example\ndescription: Safe fixture\nmetadata:\n  version: 1.2.3\n---\n\nUse the guarded helper.\n",
-        "scripts/client.py": "print('offline fixture')\n",
+        "scripts/client.sh": "print('offline fixture')\n",
         "README.md": "# Fixture\n",
         "STARTER_RELAY.md": "Stop on blocked.\n",
         "TESTING.md": "Synthetic test only.\n",
@@ -86,7 +86,7 @@ class CatalogTests(unittest.TestCase):
         self.assertNotIn("skills", portable)
 
     def test_changed_payload_fails_before_rendering(self):
-        (self.skill / "scripts/client.py").write_text("changed\n", encoding="utf-8")
+        (self.skill / "scripts/client.sh").write_text("changed\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "hash"):
             catalog.render(self.root)
 

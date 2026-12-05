@@ -33,7 +33,7 @@ class InstallerTests(unittest.TestCase):
                 "SKILL.md": f"---\nname: {name}\ndescription: Test fixture\nmetadata:\n  version: 1.0.0\n---\nGuarded fixture.\n",
                 "README.md": "# Fixture\n", "STARTER_RELAY.md": "Stop on blocked.\n",
                 "TESTING.md": "Offline fixture.\n", "LICENSE": "MIT fixture\n",
-                "scripts/client.py": "print('fixture')\n",
+                "scripts/client.sh": "print('fixture')\n",
             }
             entry = {"name": name, "version": "1.0.0", "description": "Test fixture",
                      "source": f"https://github.com/viktor-drobek/{name}.git", "commit": "a" * 40,
@@ -71,7 +71,7 @@ class InstallerTests(unittest.TestCase):
         installer.install(self.root, self.destination, self.names)
         self.assertEqual(existing.read_text(encoding="utf-8"), "local\n")
         for name in self.names:
-            self.assertTrue((self.destination / name / "scripts/client.py").is_file())
+            self.assertTrue((self.destination / name / "scripts/client.sh").is_file())
 
     def test_batch_collision_is_checked_before_any_install(self):
         existing = self.destination / self.names[1]
@@ -84,7 +84,7 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(marker.read_text(encoding="utf-8"), "keep\n")
 
     def test_hash_failure_happens_before_destination_parent_creation(self):
-        (self.source(self.names[1]) / "scripts/client.py").write_text("changed\n", encoding="utf-8")
+        (self.source(self.names[1]) / "scripts/client.sh").write_text("changed\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "hash"):
             installer.install(self.root, self.destination, self.names[:1])
         self.assertFalse(self.destination.parent.exists())

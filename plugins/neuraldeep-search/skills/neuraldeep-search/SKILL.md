@@ -29,13 +29,13 @@ Use this skill whenever the user needs:
 
 ## Requirements
 
-Python 3.10+ is sufficient; the helper uses only the standard library.
-Run commands from this skill's directory. No `curl`, `jq`, or `httpx` is required.
+POSIX shell, curl and jq are required; no Python runtime is used.
+Run commands from this skill's directory. The helper requires `curl` and `jq`; it does not use Python or `httpx`.
 
 The helper reads the key from `NEURALDEEP_SEARCH_API_KEY`, this skill's own variable, then
-from the shared `NEURALDEEP_API_KEY`. Each is taken from the environment first,
-then from `${CODDY_HOME:-~/.coddy}/.env`, the file Coddy loads at startup, so
-a key added there works without a restart. A variable may hold several keys
+from the shared `NEURALDEEP_API_KEY`. The shell helper reads only exported environment variables; it never reads
+`${CODDY_HOME:-~/.coddy}/.env` itself. Export the skill-specific variable or
+the shared variable before invoking it. A variable may hold several keys
 separated by commas: before a billed request the helper uses the first key
 whose free subscription and quota checks pass, and records its number (never
 the key) in the state, so `resume` uses the same key. The Coddy provider file
@@ -63,20 +63,13 @@ Search the open web for fresh data, articles, docs, and news.
 ### Guarded helper example
 ```bash
 printf '%s\n' '{"query":"public API documentation","limit":3}' > request.json
-python3 scripts/client.py run web --payload request.json --state web-state.json --output web-result.json
+scripts/client.sh run web --payload request.json --state web-state.json --output web-result.json
 ```
 
 ### Python example
-```python
-import json
-from pathlib import Path
-import subprocess
-Path("request.json").write_text(json.dumps({"query": "public API documentation", "limit": 3}))
-subprocess.run(["python3", "scripts/client.py", "run", "web", "--payload", "request.json",
-                "--state", "python-web-state.json", "--output", "web-result.json"], check=True)
-data = json.loads(Path("web-result.json").read_text())
-for item in data["results"]:
-    print(item.get("title"), item.get("url"))
+```bash
+# From a shell, invoke the guarded helper directly.
+scripts/client.sh run OPERATION --payload request.json --state job-state.json --output result.json
 ```
 
 ### Parameters
@@ -107,14 +100,13 @@ Search NeuralDeep's indexed Telegram channel database.
 ### Guarded helper example
 ```bash
 printf '%s\n' '{"q":"public API documentation","limit":3}' > tg-request.json
-python3 scripts/client.py run tg --payload tg-request.json --state tg-state.json --output tg-result.json
+scripts/client.sh run tg --payload tg-request.json --state tg-state.json --output tg-result.json
 ```
 
 ### Python example
-```python
-import subprocess
-subprocess.run(["python3", "scripts/client.py", "run", "tg", "--payload", "tg-request.json",
-                "--state", "python-tg-state.json", "--output", "tg-result.json"], check=True)
+```bash
+# From a shell, invoke the guarded helper directly.
+scripts/client.sh run OPERATION --payload request.json --state job-state.json --output result.json
 ```
 
 ### Parameters (query string)
@@ -148,14 +140,13 @@ Crawl a specific website to extract multiple pages.
 ### Guarded helper example
 ```bash
 printf '%s\n' '{"url":"https://example.com","limit":3}' > crawl-request.json
-python3 scripts/client.py run crawl --payload crawl-request.json --state crawl-state.json --output crawl-result.json
+scripts/client.sh run crawl --payload crawl-request.json --state crawl-state.json --output crawl-result.json
 ```
 
 ### Python example
-```python
-import subprocess
-subprocess.run(["python3", "scripts/client.py", "run", "crawl", "--payload", "crawl-request.json",
-                "--state", "python-crawl-state.json", "--output", "crawl-result.json"], check=True)
+```bash
+# From a shell, invoke the guarded helper directly.
+scripts/client.sh run OPERATION --payload request.json --state job-state.json --output result.json
 ```
 
 ### Parameters
@@ -184,8 +175,8 @@ Check remaining search quota. Search and crawl have separate buckets.
 
 ### Guarded helper example
 ```bash
-python3 scripts/client.py check web
-python3 scripts/client.py check crawl
+scripts/client.sh check web
+scripts/client.sh check crawl
 ```
 
 ### Verified quota structure
@@ -202,7 +193,7 @@ do not infer a budget from a pricing tier's advertised ceiling.
 1. **Resolve the API key** using the helper above.
 2. **Check quota before every billed operation** (the helper always does):
    ```bash
-   python3 scripts/client.py check web
+   scripts/client.sh check web
    ```
 3. **Execute the appropriate endpoint** based on user intent:
    - General web facts → `v1/search/web`
@@ -239,7 +230,7 @@ The estimate uses the public price list and the same units as the quota; the
 provider may round or count differently, so it is an estimate, not an invoice.
 
 ```bash
-python3 scripts/client.py check web
+scripts/client.sh check web
 ```
 
 ## Error handling
