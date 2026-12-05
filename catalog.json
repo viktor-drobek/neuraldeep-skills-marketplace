@@ -215,14 +215,14 @@
     },
     {
       "name": "neuraldeep-transcriptions",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Wallet-approved gigaam-v3 and Whisper transcription. Subscription submissions remain blocked.",
       "source": "https://github.com/viktor-drobek/neuraldeep-transcriptions.git",
-      "commit": "d1da0f48f9c1ef222299bb4dd1517cd6e36830ff",
+      "commit": "b8d736a548f8b42d1611204619ba5279145e31a4",
       "files": {
         "LICENSE": "c5b1ccf4f087de762b65d94d3528430e4a5356ef682b0505b46599b666877c01",
         "README.md": "99502fa7a87782d30c85794d695499916f36b50fe4d25f997500ca85b101e849",
-        "SKILL.md": "cdd7688c50dc9e93f52d809d2d9853e79781cf619717a8d1c56b47e809227203",
+        "SKILL.md": "12ea3b6570b65a3cb6952262cf1814317630f4031c3f8beb3775f5364299be88",
         "STARTER_RELAY.md": "241fe61b8bdf87c2349485edc7aecc5ac4b40d7105f571a6094dc346aa74a2bd",
         "TESTING.md": "4f52fadf1a9777064aa3e9bc4e42dcf4b20524d2df30d3ef86a9a0344fafc254",
         "scripts/client.sh": "805800d039afadf2184d37c5396143c9c252558cf2718aa7f243ea7b4e5c85cf"
