@@ -1,6 +1,6 @@
 {
   "name": "neuraldeep-transcriptions",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Wallet-approved gigaam-v3 and Whisper transcription. Subscription submissions remain blocked.",
   "author": {
     "name": "Viktor Drobek",
