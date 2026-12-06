@@ -2,7 +2,7 @@
 name: neuraldeep-decisions
 description: "Use for NeuralDeep FRIDA-Decisions or clef-flash classification, scales and yes/no questions. Wallet calls need explicit option-cost approval. Subscription requests and unverified ranking responses are blocked."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   author: Viktor Drobek
   license: MIT
 ---

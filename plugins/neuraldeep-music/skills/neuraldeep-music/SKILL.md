@@ -2,7 +2,7 @@
 name: neuraldeep-music
 description: "Use for NeuralDeep ACE-Step text-to-music, WAV retrieval and existing-job resume. Wallet generation needs explicit track-cost approval. Subscription generation is blocked until quota verification."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   author: Viktor Drobek
   license: MIT
 ---

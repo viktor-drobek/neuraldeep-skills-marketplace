@@ -8,7 +8,7 @@ description: >
   Automatically activates when user asks for OCR, PDF text extraction,
   document parsing, or reading scanned pages.
 metadata:
-  version: 2.0.0
+  version: 2.1.0
   neuraldeep:
     emoji: "📄"
     base_url: "https://api.neuraldeep.ru/v1/ocr"

@@ -2,7 +2,7 @@
 name: neuraldeep-drift
 description: "Use for the NeuralDeep Drift API reference, separate token requirements and local chat-payload validation. Execution is blocked before network access until entitlement and remote-action budgets are verified."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   author: Viktor Drobek
   license: MIT
 ---

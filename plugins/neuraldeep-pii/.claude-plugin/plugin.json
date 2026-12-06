@@ -1,6 +1,6 @@
 {
   "name": "neuraldeep-pii",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Personal-data anonymization and restoration validation. Submissions remain blocked.",
   "author": {
     "name": "Viktor Drobek",

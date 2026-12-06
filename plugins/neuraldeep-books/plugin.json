@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "neuraldeep-books",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Catalogue, contents, chapters and full-text search. No vector inference or model-answer calls.",
   "author": {
     "name": "Viktor Drobek",

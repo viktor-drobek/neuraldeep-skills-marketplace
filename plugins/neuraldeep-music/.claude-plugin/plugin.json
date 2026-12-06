@@ -1,6 +1,6 @@
 {
   "name": "neuraldeep-music",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Wallet-approved text-to-music, WAV artifacts and resumable jobs. Subscription generation remains blocked.",
   "author": {
     "name": "Viktor Drobek",

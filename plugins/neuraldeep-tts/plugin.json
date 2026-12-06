@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "neuraldeep-tts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Wallet-approved WAV speech synthesis with eight voices. Subscription synthesis remains blocked.",
   "author": {
     "name": "Viktor Drobek",

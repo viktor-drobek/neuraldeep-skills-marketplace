@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "neuraldeep-decisions",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Text classification and scales with explicit wallet approval. Subscription requests remain blocked.",
   "author": {
     "name": "Viktor Drobek",

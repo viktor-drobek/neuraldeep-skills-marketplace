@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "neuraldeep-rerank",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Document reranking validation and read-only preflight. Inference remains blocked.",
   "author": {
     "name": "Viktor Drobek",
