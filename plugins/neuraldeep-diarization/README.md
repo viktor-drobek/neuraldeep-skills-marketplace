@@ -4,7 +4,7 @@ Guarded speaker diarization and offline merge with timed transcripts.
 
 The skill and its guarded helper are in [skills/neuraldeep-diarization/](skills/neuraldeep-diarization/README.md).
 
-Source commit [eac655af08b8fc58d4e9aa3cba6d7e84b46ecf5c](https://github.com/viktor-drobek/neuraldeep-diarization/commit/eac655af08b8fc58d4e9aa3cba6d7e84b46ecf5c).
+Source commit [8d20d2d0b50d443dadb8c8427ab8c0ad32831c2b](https://github.com/viktor-drobek/neuraldeep-diarization/commit/8d20d2d0b50d443dadb8c8427ab8c0ad32831c2b).
 Runtime files are copied unchanged from that public source. See the root catalog.json for SHA-256 hashes.
 Installing this package does not authorize paid API calls or override blocked operations.
 
