@@ -36,7 +36,7 @@
     {
       "name": "neuraldeep-diarization",
       "source": "./plugins/neuraldeep-diarization",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Guarded speaker diarization and offline merge with timed transcripts.",
       "category": "productivity",
       "license": "MIT"
