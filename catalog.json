@@ -55,17 +55,17 @@
     },
     {
       "name": "neuraldeep-diarization",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Guarded speaker diarization and offline merge with timed transcripts.",
       "source": "https://github.com/viktor-drobek/neuraldeep-diarization.git",
-      "commit": "661b25c1422defb6c355bf23fc8a5574cb19b617",
+      "commit": "eac655af08b8fc58d4e9aa3cba6d7e84b46ecf5c",
       "files": {
         "LICENSE": "c5b1ccf4f087de762b65d94d3528430e4a5356ef682b0505b46599b666877c01",
         "README.md": "49518013caa03362f16f8fd9f5c67ae3f75a3a30edad4e8521fd568bd0abf968",
-        "SKILL.md": "6149f413188ce566cf612ede5cc78f18f72775b30ad57ff8a461936203015d21",
+        "SKILL.md": "e79fb152db6f536cd29c2261395c3813c00c5a68ea848e3a2e5bb4e2d229f018",
         "STARTER_RELAY.md": "415936bbc4de51602e4e67b4213794da6fac128ef594f8f6f3d2e6f064eb4667",
         "TESTING.md": "3d883c68218cf54bd12ce1f834ba28f32df776cb987f2ddd361a0fac289739ce",
-        "scripts/client.sh": "745b40de0697b3e58f7026b0e63b1ea9ecb1bfd306bcfd6603c5b52945fb8f46"
+        "scripts/client.sh": "3103fabcb22bf37980fe14da8d4282ec177b90a24a2d3a06031af18804026282"
       }
     },
     {
