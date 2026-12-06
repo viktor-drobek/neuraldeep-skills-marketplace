@@ -2,7 +2,7 @@
 name: neuraldeep-embeddings
 description: "Use for NeuralDeep embedding models, retrieval prefixes and vector request validation. Read-only preflight is supported. Inference is blocked until vector quotas and token accounting are verified."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   author: Viktor Drobek
   license: MIT
 ---

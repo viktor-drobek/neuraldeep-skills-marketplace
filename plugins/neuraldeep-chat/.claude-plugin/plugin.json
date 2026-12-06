@@ -1,6 +1,6 @@
 {
   "name": "neuraldeep-chat",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Chat, single-image vision and structured-output validation. Inference remains blocked.",
   "author": {
     "name": "Viktor Drobek",

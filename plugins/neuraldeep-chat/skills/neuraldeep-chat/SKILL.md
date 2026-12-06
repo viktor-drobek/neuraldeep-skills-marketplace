@@ -2,7 +2,7 @@
 name: neuraldeep-chat
 description: "Use for NeuralDeep chat, one-image vision, tool-calling or structured-output requests. Validate locally and run read-only preflight. Inference is blocked pending verified quotas and token spend bounds."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   author: Viktor Drobek
   license: MIT
 ---

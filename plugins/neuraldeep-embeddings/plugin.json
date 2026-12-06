@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "neuraldeep-embeddings",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Embedding payload validation, retrieval prefixes and read-only preflight. Inference remains blocked.",
   "author": {
     "name": "Viktor Drobek",

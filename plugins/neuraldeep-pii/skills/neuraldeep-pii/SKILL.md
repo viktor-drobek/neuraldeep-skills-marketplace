@@ -2,7 +2,7 @@
 name: neuraldeep-pii
 description: "Use for NeuralDeep PII anonymization, restoration mappings and batch validation. Requests are blocked until quotas and token spend bounds are verified. Detection is probabilistic, not proof of anonymization."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   author: Viktor Drobek
   license: MIT
 ---

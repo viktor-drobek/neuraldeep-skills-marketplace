@@ -1,6 +1,6 @@
 {
   "name": "neuraldeep-ocr",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Guarded PDF and image OCR with fast/pro profiles, page ranges and resumable jobs.",
   "author": {
     "name": "Viktor Drobek",

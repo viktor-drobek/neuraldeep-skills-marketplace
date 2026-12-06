@@ -2,7 +2,7 @@
 name: neuraldeep-books
 description: "Use for NeuralDeep book catalogue, table of contents, chapter retrieval and full-text search. Fixed-origin GET calls only. Vector and model-answer operations are blocked and no MCP configuration is changed."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   author: Viktor Drobek
   license: MIT
 ---
