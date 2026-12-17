@@ -63,7 +63,7 @@ The installer checks package hashes before copying, requires an explicit selecti
 
 ## Safety and credentials
 
-Every skill uses its own guarded `scripts/client.py`. Read the installed `SKILL.md` and `STARTER_RELAY.md` before use. The helper, not the marketplace or installer, resolves credentials from its documented environment variable or Coddy environment file. Never paste keys into chat, store them in this repository or pass them in marketplace configuration.
+Every skill uses its own guarded `scripts/client.sh`, a POSIX shell runtime that needs `curl` and `jq`. Nine newer skills also ship `scripts/guarded.py` and `scripts/service_api.py` as pinned reference sources; the shell runtime does not execute them. Read the installed `SKILL.md` and `STARTER_RELAY.md` before use. The helper, not the marketplace or installer, resolves credentials from its documented environment variable or Coddy environment file. Never paste keys into chat, store them in this repository or pass them in marketplace configuration.
 
 Some operations remain deliberately blocked because quotas or spending bounds are not verified. A manifest does not enable them, and `--wallet-limit` cannot override unknown accounting. Supported wallet operations require explicit approval of the quoted cost. Treat `blocked` and `reconciliation_required` as stop conditions. Keep input files, state and artifacts in a private runtime directory outside the repository and plugin cache.
 

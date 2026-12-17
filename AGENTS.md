@@ -36,7 +36,7 @@ python3 -B scripts/catalog.py
 python3 -B -m unittest discover -s tests
 LC_ALL=C PYTHONUTF8=0 python3 -B -m unittest discover -s tests
 python3 -X warn_default_encoding -B -m unittest discover -s tests
-for s in plugins/*/skills/*; do python3 -B "$s/scripts/client.py" --help; done
+for s in plugins/*/skills/*; do bash -n "$s/scripts/client.sh"; "$s/scripts/client.sh" --help; done
 git diff --check
 ```
 

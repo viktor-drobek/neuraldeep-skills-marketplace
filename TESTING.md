@@ -35,7 +35,8 @@ env -i PATH="$PATH" TMPDIR="$TMPDIR" CODDY_HOME=/nonexistent python3 -B -m unitt
 env -i PATH="$PATH" TMPDIR="$TMPDIR" CODDY_HOME=/nonexistent LC_ALL=C PYTHONUTF8=0 python3 -B -m unittest discover -s tests
 env -i PATH="$PATH" TMPDIR="$TMPDIR" CODDY_HOME=/nonexistent python3 -X warn_default_encoding -B -m unittest discover -s tests
 for skill in plugins/*/skills/*; do
-  env -i PATH="$PATH" TMPDIR="$TMPDIR" CODDY_HOME=/nonexistent python3 -B "$skill/scripts/client.py" --help
+  bash -n "$skill/scripts/client.sh"
+  env -i PATH="$PATH" TMPDIR="$TMPDIR" CODDY_HOME=/nonexistent "$skill/scripts/client.sh" --help
 done
 git diff --check
 ```
