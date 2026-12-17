@@ -66,6 +66,18 @@ Coddy 1.3.68 fetched `viktor-drobek/neuraldeep-skills-marketplace@fix/coddy-mark
 
 The first verification script stopped after installation because a plain substring check could not find a skill name wrapped across two table lines. The follow-up verifier reconstructed the name column, checked the already installed files and completed successfully. Installation was not repeated. No provider operations or interactive model sessions were used.
 
+## Release v1.4.7 checks on 2026-12-17
+
+Every packaged runtime file was hashed against a fresh anonymous clone of the commit recorded for it in `catalog.json`: 15 skills, 108 runtime files, no mismatch and no missing file. `python3 -B scripts/catalog.py` reported the catalogs and pinned packages consistent. The 32-test suite passed in normal, `LC_ALL=C PYTHONUTF8=0` and `-X warn_default_encoding` modes, all 15 `scripts/client.sh` passed `bash -n` and `--help` in an empty environment, and `scripts/install.py --list` enumerated all 15 packages.
+
+Nine upstream pull requests merged a README correction that replaced the sentence denying a published release with a pointer to `metadata.version`. The affected packages were re-pinned to the new commits. All 15 skills are now published at a `vX.Y.Z` tag whose commit equals the commit pinned in `catalog.json`.
+
+Coddy 1.3.68 fetched `viktor-drobek/neuraldeep-skills-marketplace` from the published `v1.4.7` tag with a fresh temporary HOME and CODDY_HOME. `plugin marketplace add` reported 15 plugins, `plugin install` added all 15 with zero failures, `plugin list` showed all 15 at their catalog versions, and the 108 installed files matched the canonical hashes with zero mismatches. No provider call, credential lookup or interactive model session was used.
+
+## Claude validation is not reproducible on this host
+
+`claude` is not installed here, so the strict manifest validation recorded above for the initial packaging could not be rerun for this release. An attempt to revalidate reported 15 clean plugins only because `env -i` dropped the not-found binary and the result parser treated the error text as a pass. That run is void and is not evidence. Treat the Claude rows above as historical, from the machine and CLI version that produced them.
+
 ## Public CI
 
 Both the initial publication and the source-form correction passed GitHub Actions on Python 3.10 and the latest 3.x. Each job ran the 32-test suite in three modes, catalog checks, all helper help commands and whitespace checks.
