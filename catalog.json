@@ -1,6 +1,6 @@
 {
   "name": "neuraldeep-skills",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "plugins": [
     {
       "name": "neuraldeep-books",
@@ -15,7 +15,7 @@
         "STARTER_RELAY.md": "4e090ba75412f1218f0b52f1ea5b1a8666a246ea2df17e73db0365abd872d09d",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "b4332c26253a2631a8e7d41ddf7fa71277996293c93527d6cf9203fb65c5bd73",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -32,7 +32,7 @@
         "STARTER_RELAY.md": "0f649dda128c36add48bea720b92c46f80e42c2a9b6ca36ab10490c25a0e08b2",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "77031f51749e7c5356df20e277e9732580081e7ef4c2c338904177acbc8d0404",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -49,7 +49,7 @@
         "STARTER_RELAY.md": "80af3cede331fa26a3695a65c3a00e321cbfeaf30cdf6bda5c8d2444a44e29cb",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "f4721d8e3a9c30a3268a71c315ef5a19100a80bbc550eeb876d9caa092c54d85",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -81,7 +81,7 @@
         "STARTER_RELAY.md": "6ea0a612f53d7bf881937ef8dcd7da08a296e9657956245662a79ef754d661e7",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "ef576dfae3b67bb91f74de39419b859b0a0e3edafd6874cfb73ebcdbfc19e680",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -98,7 +98,7 @@
         "STARTER_RELAY.md": "87e92980a29d22edae58afec17de9822729d77099249e248ba5bb7f1de95a8ed",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "ff423f492f2527a0c1dcfefde28787ec80d1176be2697044284bd1c14f3d09b4",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -130,7 +130,7 @@
         "STARTER_RELAY.md": "bb59e79ec79e70de740ebdf28fc5b727758bc5b338eb706ce012df4039e0c720",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "3aeba47c94d4fedb1bf69363a16a880a55f979218ac10f7506976833148eebc4",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -162,7 +162,7 @@
         "STARTER_RELAY.md": "db7913fb0caa107a9f03a4546fe2c7b37c32568c07452b4875f31954a2ec94f3",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "2fbcf0064463266d55cd39aabcb15b582e2a01b7cd578590dc9431349efb5e07",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -179,7 +179,7 @@
         "STARTER_RELAY.md": "5dc6de0f4d7eda9ad79f8c5277526891a294a2374ed81b9dc0f9c463c8f6ef80",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "6d9bbc352ae32df42dea3c2877b9a60a0ac790df32e3bf359d89b61a23c2977a",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -241,7 +241,7 @@
         "STARTER_RELAY.md": "26b0430d353051c99e7c3c9230062f20992912a153c1edf6c4036aa9a77ee73f",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "688e0887265076571901a509ea0a4f284520cc2430c536f8215b1d9c4ac2c8a3",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     }
