@@ -1,21 +1,21 @@
 {
   "name": "neuraldeep-skills",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "plugins": [
     {
       "name": "neuraldeep-books",
       "version": "1.1.0",
       "description": "Catalogue, contents, chapters and full-text search. No vector inference or model-answer calls.",
       "source": "https://github.com/viktor-drobek/neuraldeep-books.git",
-      "commit": "90681bdb063fe7607231251fd365f5663ca14266",
+      "commit": "7ace84f9e21dd342af24cd2d4eddbe097ccd4ba6",
       "files": {
         "LICENSE": "c5b1ccf4f087de762b65d94d3528430e4a5356ef682b0505b46599b666877c01",
-        "README.md": "4f01a40063e22a70078b5d2f0224088c9ebdace7f713871c67b0d3982254fe25",
+        "README.md": "9e184b8c6b5d6f9fd97069e11b2aaf0108b7a8bf92a1264e57fa4d0aafb34226",
         "SKILL.md": "2d684b58855a5ffed64f286432aa011cf12670c4208b73beacadffb6fa10badc",
         "STARTER_RELAY.md": "4e090ba75412f1218f0b52f1ea5b1a8666a246ea2df17e73db0365abd872d09d",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "b4332c26253a2631a8e7d41ddf7fa71277996293c93527d6cf9203fb65c5bd73",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -24,15 +24,15 @@
       "version": "1.1.0",
       "description": "Chat, single-image vision and structured-output validation. Inference remains blocked.",
       "source": "https://github.com/viktor-drobek/neuraldeep-chat.git",
-      "commit": "6b5e7b2e23c3181db6e3b4581ad7ffe51242eae7",
+      "commit": "9e5930c756b2675901dc152cebb7a1767d7a6baf",
       "files": {
         "LICENSE": "c5b1ccf4f087de762b65d94d3528430e4a5356ef682b0505b46599b666877c01",
-        "README.md": "408d840e0112bdf474f3629bec1b05fe9fba9a45315fd8cbb438f34c2976f8ef",
+        "README.md": "0ca82952b8b35f7125fce9d15788c3d004e7d71a52735062a3a01cc8b69b00ca",
         "SKILL.md": "5c040f8d6183ff5f005e3cef30befd8e459bb72a249d367e0f8941b07f46b73b",
         "STARTER_RELAY.md": "0f649dda128c36add48bea720b92c46f80e42c2a9b6ca36ab10490c25a0e08b2",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "77031f51749e7c5356df20e277e9732580081e7ef4c2c338904177acbc8d0404",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -41,15 +41,15 @@
       "version": "1.1.0",
       "description": "Text classification and scales with explicit wallet approval. Subscription requests remain blocked.",
       "source": "https://github.com/viktor-drobek/neuraldeep-decisions.git",
-      "commit": "51658f35008f0306255d5ce3c057e73b70f19b5f",
+      "commit": "34ff852d703c345e45e16106d32f38d2742c1975",
       "files": {
         "LICENSE": "c5b1ccf4f087de762b65d94d3528430e4a5356ef682b0505b46599b666877c01",
-        "README.md": "f2d89b24e495974ca5e15221e80eeeed671652c0f2963b1e7f8f47cf90c9e755",
+        "README.md": "634c02a516b1fb96c934fdb23a395c3c8e049241817166e986bbc0d57d4d5b8b",
         "SKILL.md": "379585076676c83a4e50e5c63af5c1ad577c4a884628a59c5c08e9cdbc8e656a",
         "STARTER_RELAY.md": "80af3cede331fa26a3695a65c3a00e321cbfeaf30cdf6bda5c8d2444a44e29cb",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "f4721d8e3a9c30a3268a71c315ef5a19100a80bbc550eeb876d9caa092c54d85",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -73,15 +73,15 @@
       "version": "1.1.0",
       "description": "Remote-agent API reference and local payload validation. Execution remains blocked before network access.",
       "source": "https://github.com/viktor-drobek/neuraldeep-drift.git",
-      "commit": "ef0e77884a2fdbcea1e8cfc18bcea28ec0b2e2da",
+      "commit": "bc034c1a7ae77412cdda15cab34f417dbcde804b",
       "files": {
         "LICENSE": "c5b1ccf4f087de762b65d94d3528430e4a5356ef682b0505b46599b666877c01",
-        "README.md": "684efdbc13193a098281a35fcf3032c4ceb5f2f6354bb0ee14cbe2e4eb050a3f",
+        "README.md": "5ef33cad1cd810f687c46fe78883f1fd890672528315df219c2f360c152e7cb5",
         "SKILL.md": "e25f483bacb5434e49ad6ac82447a931aa26a0f7ac1b44a423cb6c5f6f812a5d",
         "STARTER_RELAY.md": "6ea0a612f53d7bf881937ef8dcd7da08a296e9657956245662a79ef754d661e7",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "ef576dfae3b67bb91f74de39419b859b0a0e3edafd6874cfb73ebcdbfc19e680",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -90,15 +90,15 @@
       "version": "1.1.0",
       "description": "Embedding payload validation, retrieval prefixes and read-only preflight. Inference remains blocked.",
       "source": "https://github.com/viktor-drobek/neuraldeep-embeddings.git",
-      "commit": "bbbd7e5e87688a1ac4c46b96f216b1eddc9d0532",
+      "commit": "2c56f42c96cda00314c6384692d60d0b6987548a",
       "files": {
         "LICENSE": "c5b1ccf4f087de762b65d94d3528430e4a5356ef682b0505b46599b666877c01",
-        "README.md": "b5577d012c017e4d66efaa6419db796c3013043b289b679d7a8e53cf57a7fcf2",
+        "README.md": "fc19fcde7c34134a18618c63587b79da71bdcb502c30415bf69c89f1021c2137",
         "SKILL.md": "33e6ab1d6bdb386c9c9345cd7924ef39316b26b9d808d964b78cc30c1623f983",
         "STARTER_RELAY.md": "87e92980a29d22edae58afec17de9822729d77099249e248ba5bb7f1de95a8ed",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "ff423f492f2527a0c1dcfefde28787ec80d1176be2697044284bd1c14f3d09b4",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -122,15 +122,15 @@
       "version": "1.1.0",
       "description": "Wallet-approved text-to-music, WAV artifacts and resumable jobs. Subscription generation remains blocked.",
       "source": "https://github.com/viktor-drobek/neuraldeep-music.git",
-      "commit": "1cbe9fa53aeaa6ca9bb4de2fde7ba39d4c821e22",
+      "commit": "de6649c040d64399dfbb49533c64385614d4b2e5",
       "files": {
         "LICENSE": "c5b1ccf4f087de762b65d94d3528430e4a5356ef682b0505b46599b666877c01",
-        "README.md": "4e4731e311319079a45ac0174c4317e94e3654e2b8d1305656cb076ea213c83e",
+        "README.md": "2a9eec97de4d29a7f839cb446c93bf78f52caa1da632321d7b043cfb35bed29d",
         "SKILL.md": "e46b132b6d97cd59a2d98ffe51853dc0ae6fa273dd085fcd023dbcbf53d0fe39",
         "STARTER_RELAY.md": "bb59e79ec79e70de740ebdf28fc5b727758bc5b338eb706ce012df4039e0c720",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "3aeba47c94d4fedb1bf69363a16a880a55f979218ac10f7506976833148eebc4",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -154,15 +154,15 @@
       "version": "1.1.0",
       "description": "Personal-data anonymization and restoration validation. Submissions remain blocked.",
       "source": "https://github.com/viktor-drobek/neuraldeep-pii.git",
-      "commit": "f0bb464e0225d14cf1e4f7d88f5a14833fd52d02",
+      "commit": "48f6e9f7c796f7b31d41e75e6b6e4e5918fbe9aa",
       "files": {
         "LICENSE": "c5b1ccf4f087de762b65d94d3528430e4a5356ef682b0505b46599b666877c01",
-        "README.md": "5130eb1760dd927eb77c06aa6dfb03ba3f59f53c527ec6dab7a0dcc92c79c515",
+        "README.md": "b8245a22f0b6cfd82cca3abe28e58a39d6e1f4227908a2efef6758faf7e7ff89",
         "SKILL.md": "a5a3bf011ae11cfca6fe12eb373433adf1652164928b4a6906bfd3a4cfd396ac",
         "STARTER_RELAY.md": "db7913fb0caa107a9f03a4546fe2c7b37c32568c07452b4875f31954a2ec94f3",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "2fbcf0064463266d55cd39aabcb15b582e2a01b7cd578590dc9431349efb5e07",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -171,15 +171,15 @@
       "version": "1.1.0",
       "description": "Document reranking validation and read-only preflight. Inference remains blocked.",
       "source": "https://github.com/viktor-drobek/neuraldeep-rerank.git",
-      "commit": "98f8277b408ab5022f48c26c0e1daefa3c02a4c1",
+      "commit": "0733a241e448de2579987e82a6fa79480c46ca3e",
       "files": {
         "LICENSE": "c5b1ccf4f087de762b65d94d3528430e4a5356ef682b0505b46599b666877c01",
-        "README.md": "c3663dae421884c81b570f08c7429bd8d7251acef05851f12aecd85b9fe0a09d",
+        "README.md": "c34bcd722546d373af9d5f038a89cde518cb5f53c343a26eb4b98f2559377666",
         "SKILL.md": "8e2303d6f759f83c9f8c79abb8c8e6314faf10956dd295b8c660f4d9e3566fba",
         "STARTER_RELAY.md": "5dc6de0f4d7eda9ad79f8c5277526891a294a2374ed81b9dc0f9c463c8f6ef80",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "6d9bbc352ae32df42dea3c2877b9a60a0ac790df32e3bf359d89b61a23c2977a",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     },
@@ -233,15 +233,15 @@
       "version": "1.1.0",
       "description": "Wallet-approved WAV speech synthesis with eight voices. Subscription synthesis remains blocked.",
       "source": "https://github.com/viktor-drobek/neuraldeep-tts.git",
-      "commit": "9a580284ca4f0726a36fecf27a024ed4e9f1f298",
+      "commit": "b1108487a291e067f5bdca92d09202dae03839da",
       "files": {
         "LICENSE": "c5b1ccf4f087de762b65d94d3528430e4a5356ef682b0505b46599b666877c01",
-        "README.md": "6ee373f5b92eeba8b89b9efbf69026aaf607bb55106aa91455b05ab99c41e674",
+        "README.md": "c37760988a666b352895b4eec758c6c550ceeab0e4007a355dd14657ccbb02b0",
         "SKILL.md": "ad1d0f68bc42f02f1d950f6bbe0739062fab52df95a1cae33383607a34a37300",
         "STARTER_RELAY.md": "26b0430d353051c99e7c3c9230062f20992912a153c1edf6c4036aa9a77ee73f",
         "TESTING.md": "fedd7861bb911a77afebf4f9ae632fd57538cee68285ebaf1cced288ff26cde4",
         "scripts/client.sh": "688e0887265076571901a509ea0a4f284520cc2430c536f8215b1d9c4ac2c8a3",
-        "scripts/guarded.py": "d591a109fd6aabae5256a0f2abf2764e42eb6fbbd3781192af395f1e5a9d4372",
+        "scripts/guarded.py": "ab6822cdccb409c55bb7a06a9f85e06d577a2be526da2007c4624a0cab757955",
         "scripts/service_api.py": "d79e5a00627b03e39bca37da142e2242fc2b10ca962772150454a5dc855bb684"
       }
     }

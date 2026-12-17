@@ -4,7 +4,7 @@ Embedding payload validation, retrieval prefixes and read-only preflight. Infere
 
 The skill and its guarded helper are in [skills/neuraldeep-embeddings/](skills/neuraldeep-embeddings/README.md).
 
-Source commit [bbbd7e5e87688a1ac4c46b96f216b1eddc9d0532](https://github.com/viktor-drobek/neuraldeep-embeddings/commit/bbbd7e5e87688a1ac4c46b96f216b1eddc9d0532).
+Source commit [2c56f42c96cda00314c6384692d60d0b6987548a](https://github.com/viktor-drobek/neuraldeep-embeddings/commit/2c56f42c96cda00314c6384692d60d0b6987548a).
 Runtime files are copied unchanged from that public source. See the root catalog.json for SHA-256 hashes.
 Installing this package does not authorize paid API calls or override blocked operations.
 
